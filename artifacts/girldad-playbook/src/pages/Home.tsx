@@ -274,7 +274,7 @@ function HomeTab({ isPremium, ageFilter, completed, saved, onComplete, onSave, o
 }) {
   const [detail, setDetail] = useState<Play | null>(null);
   const [activeCat, setActiveCat] = useState("all");
-  const daily = getDailyPlay();
+  const daily = getDailyPlay(ageFilter);
 
   const allCats = [{ id: "all", label: "All Plays", hex: "#0f1e35" }, ...Object.entries(CATEGORIES).map(([id, c]) => ({ id, label: c.label, hex: c.hex }))];
   const library = ALL_PLAYS.filter(p => {

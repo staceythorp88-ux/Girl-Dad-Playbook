@@ -1,0 +1,777 @@
+/**
+ * GirlDad Playbook — 120 New Plays
+ * 30 plays × 4 age groups: 2–5, 6–10, 11–13, 14–18
+ * Each play: id, cat, emoji, title, ages, duration, prompt, tip
+ * Drop-in replacement/extension for ALL_PLAYS in GirlDadPlaybook.jsx
+ */
+
+export const PLAYS_2_5 = [
+  // ── CONFIDENCE ──
+  {
+    id:"a_c1", cat:"confidence", emoji:"🌟", title:"Star of the Day",
+    ages:[2,5], duration:"5 min",
+    prompt:"Tell her she's the star of your day. Ask her to strike her best superhero pose, then YOU do the same. Take turns adding sillier poses.",
+    tip:"Kids this age absorb how you see them like a sponge. Say it out loud, often."
+  },
+  {
+    id:"a_c2", cat:"confidence", emoji:"🎨", title:"My Masterpiece",
+    ages:[2,5], duration:"10 min",
+    prompt:"Give her paper and crayons. Ask her to draw anything she wants. When she's done, ask her to tell you the story of her drawing — no corrections, only 'wow' and 'tell me more.'",
+    tip:"Resist the urge to guess what it is. Let her define it. That's the whole play."
+  },
+  {
+    id:"a_c3", cat:"confidence", emoji:"🏆", title:"Trophy Moment",
+    ages:[2,5], duration:"3 min",
+    prompt:"Make a pretend trophy with your hands (fingers interlaced, arms raised). Award it to her for something specific she did today — even something tiny like 'best jumper on the couch.'",
+    tip:"Specificity matters even at 2. 'Best jumper' lands harder than 'you're amazing.'"
+  },
+  {
+    id:"a_c4", cat:"confidence", emoji:"🎤", title:"Tiny Talent Show",
+    ages:[2,5], duration:"8 min",
+    prompt:"You're the audience, she's the performer. Let her sing, dance, tell a joke, or show any skill she wants. Applaud wildly after every act. Then she watches YOU perform.",
+    tip:"Being the center of joyful attention at this age builds a baseline of self-worth."
+  },
+  {
+    id:"a_c5", cat:"confidence", emoji:"👑", title:"Princess of Problems",
+    ages:[2,5], duration:"5 min",
+    prompt:"Present her with a tiny 'problem' — stuffed animals are sad, blocks fell down, drawing needs a color you don't have. Let her solve it completely her way without hints.",
+    tip:"Don't rush to help. The pause where she figures it out is the whole point."
+  },
+  // ── RESILIENCE ──
+  {
+    id:"a_r1", cat:"resilience", emoji:"🧸", title:"Teddy's Bad Day",
+    ages:[2,5], duration:"7 min",
+    prompt:"Tell her Teddy (or any stuffed animal) had a hard day — dropped his ice cream, fell down, couldn't do a puzzle. Ask her what Teddy should do to feel better.",
+    tip:"She'll project her own coping strategies. What she prescribes for Teddy is what she knows."
+  },
+  {
+    id:"a_r2", cat:"resilience", emoji:"🔁", title:"Try, Try Again Tower",
+    ages:[2,5], duration:"8 min",
+    prompt:"Build a block tower together. Knock it down. Each time you rebuild, say 'we tried again!' out loud with her. See how tall you can get by the 5th try.",
+    tip:"Narrating 'try again' out loud at this age wires it into her default response to setbacks."
+  },
+  {
+    id:"a_r3", cat:"resilience", emoji:"🩹", title:"Oops, That's OK",
+    ages:[2,5], duration:"5 min",
+    prompt:"Intentionally make a small mistake — drop a crayon, draw outside the lines, knock over a cup of water. Say 'oops, that's OK!' cheerfully. Ask her to show you her 'oops that's OK' face.",
+    tip:"Normalizing small failures in a playful context teaches emotional regulation early."
+  },
+  {
+    id:"a_r4", cat:"resilience", emoji:"🌦️", title:"Rainy Day Story",
+    ages:[2,5], duration:"6 min",
+    prompt:"Tell a simple story: 'Once there was a little girl who got rained on... but then...' Let her finish the 'but then' with whatever she imagines. Follow her lead.",
+    tip:"The endings she invents reveal her natural resilience narrative. Celebrate every one."
+  },
+  {
+    id:"a_r5", cat:"resilience", emoji:"💪", title:"Strong Like...",
+    ages:[2,5], duration:"4 min",
+    prompt:"Take turns finishing: 'I'm as strong as a ___.' Start with obvious ones (elephant, mountain) then get absurd (a very determined cracker). Flex together after each one.",
+    tip:"Silliness makes strength feel accessible and fun, not intimidating."
+  },
+  // ── EMOTIONS ──
+  {
+    id:"a_e1", cat:"emotions", emoji:"😊", title:"Feelings Face-Off",
+    ages:[2,5], duration:"6 min",
+    prompt:"Make a feeling face — happy, sad, scared, surprised, angry — and ask her to name it. Then switch: she makes a face and you guess. No wrong answers.",
+    tip:"Naming emotions in a game removes the stakes. This is foundational emotional literacy."
+  },
+  {
+    id:"a_e2", cat:"emotions", emoji:"🫶", title:"Heart Check",
+    ages:[2,5], duration:"3 min",
+    prompt:"Put your hand on your own heart, then hers. Say 'my heart feels warm right now because of you.' Ask her what makes HER heart feel warm.",
+    tip:"This age group responds to physical anchors. The hand-on-heart gesture makes feelings tangible."
+  },
+  {
+    id:"a_e3", cat:"emotions", emoji:"🌈", title:"Color My Feeling",
+    ages:[2,5], duration:"8 min",
+    prompt:"Ask her to pick a crayon color that matches how she feels right now. She scribbles that feeling onto paper. You do the same. Compare and talk about your colors.",
+    tip:"For kids who struggle to name emotions, color is an easier first language."
+  },
+  {
+    id:"a_e4", cat:"emotions", emoji:"🐻", title:"Bear Hug Timer",
+    ages:[2,5], duration:"2 min",
+    prompt:"Set a 30-second timer. Hug until it goes off. Then ask: 'Do you want more time?' Keep adding 30 seconds for as long as she wants.",
+    tip:"Letting her control the hug duration gives her agency over her own comfort."
+  },
+  {
+    id:"a_e5", cat:"emotions", emoji:"🎵", title:"Feelings Song",
+    ages:[2,5], duration:"5 min",
+    prompt:"Make up a simple song about how she's feeling right now to any tune you know. Let her add a line. Sing it back together. It doesn't have to rhyme.",
+    tip:"Music encodes emotional memory differently than words. She'll remember this longer than you think."
+  },
+  // ── SCHOOL (LEARNING) ──
+  {
+    id:"a_s1", cat:"school", emoji:"🔤", title:"Name Hunt",
+    ages:[2,5], duration:"7 min",
+    prompt:"Write her name in big letters. Walk around the house and find something that starts with each letter. She picks the objects, you find the letters.",
+    tip:"Connecting her name to the world makes literacy feel personal and important."
+  },
+  {
+    id:"a_s2", cat:"school", emoji:"🔢", title:"Count Everything",
+    ages:[2,5], duration:"5 min",
+    prompt:"Pick a room. Count everything you can find in it — windows, pillows, toys, shoes. She points, you count out loud together. Then she picks the next category.",
+    tip:"Counting real objects in her world is the foundation of number sense."
+  },
+  {
+    id:"a_s3", cat:"school", emoji:"🍎", title:"Sort the World",
+    ages:[2,5], duration:"8 min",
+    prompt:"Grab 10 random objects from the house. Ask her to sort them any way she wants — by color, size, shape, or rules only she knows. Ask her to explain her system.",
+    tip:"Her sorting logic reveals how her mind categorizes the world. There's no wrong answer."
+  },
+  {
+    id:"a_s4", cat:"school", emoji:"📖", title:"Make the Story",
+    ages:[2,5], duration:"10 min",
+    prompt:"Grab a book with pictures. Cover the words. Ask her to tell you the story from the pictures only. You write down her exact words on paper as she narrates.",
+    tip:"Seeing her own words written down as a 'real book' is deeply validating."
+  },
+  {
+    id:"a_s5", cat:"school", emoji:"🌍", title:"Where Do Things Come From?",
+    ages:[2,5], duration:"6 min",
+    prompt:"Pick 3 things at breakfast — milk, banana, cereal. Ask where each one comes from. Follow her logic wherever it goes — cows, farms, stores — and add one real fact each time.",
+    tip:"Curiosity about everyday objects is how scientists are made. Take it seriously."
+  },
+  // ── ADVENTURE ──
+  {
+    id:"a_a1", cat:"adventure", emoji:"🧭", title:"Backyard Safari",
+    ages:[2,5], duration:"15 min",
+    prompt:"Go outside with a 'binoculars' (toilet paper rolls taped together). You're explorers. Name every living thing you find. She's the chief explorer — you're her assistant.",
+    tip:"Giving her the lead role in outdoor play builds confidence and love of nature simultaneously."
+  },
+  {
+    id:"a_a2", cat:"adventure", emoji:"🏕️", title:"Living Room Fort",
+    ages:[2,5], duration:"20 min",
+    prompt:"Build a fort from blankets, pillows, and chairs. Once inside, it's a 'secret world.' Ask: what's the name of this world? What are its rules? Who lives here?",
+    tip:"Imaginative world-building at this age is serious cognitive work. Enter her world completely."
+  },
+  {
+    id:"a_a3", cat:"adventure", emoji:"🎒", title:"Tiny Treasure Hunt",
+    ages:[2,5], duration:"12 min",
+    prompt:"Hide 5 small objects around one room while she waits outside. Draw a simple map together. She uses the map to find all 5. Then she hides them for you.",
+    tip:"Map-reading at 3–4 years old is advanced spatial reasoning. Make a big deal of it."
+  },
+  {
+    id:"a_a4", cat:"adventure", emoji:"☁️", title:"Cloud Watching",
+    ages:[2,5], duration:"10 min",
+    prompt:"Lie on your backs outside and watch clouds. Take turns saying what each cloud looks like. No correct answers. See who can spot the silliest shape.",
+    tip:"Lying still and looking up together is a rare, calm form of presence. It resets both of you."
+  },
+  {
+    id:"a_a5", cat:"adventure", emoji:"🌊", title:"Puddle Science",
+    ages:[2,5], duration:"15 min",
+    prompt:"After rain, find puddles. Drop things in — rock, leaf, twig, sock — and observe what happens. Ask: 'What do you think will happen?' after each one.",
+    tip:"Predictions + observations = scientific thinking. And it's just puddles. Let her get wet."
+  },
+  // ── BONUS PLAYS ──
+  {
+    id:"a_b1", cat:"confidence", emoji:"🌸", title:"You Did That",
+    ages:[2,5], duration:"3 min",
+    prompt:"At the end of the day, name one specific thing she did entirely by herself today — got dressed, shared a toy, ate her food. Say: 'You did THAT. All by yourself.'",
+    tip:"Independence needs to be named for kids this age. They don't always know they've done something significant."
+  },
+  {
+    id:"a_b2", cat:"emotions", emoji:"🌙", title:"Day in Three Words",
+    ages:[2,5], duration:"5 min",
+    prompt:"At bedtime, ask her to describe today in three feelings. They don't have to be real words — she can make them up. You share yours too.",
+    tip:"This becomes a ritual she'll ask for every night if you do it consistently."
+  },
+  {
+    id:"a_b3", cat:"resilience", emoji:"🦸", title:"Superhero Origin Story",
+    ages:[2,5], duration:"8 min",
+    prompt:"Tell her she's a superhero. Ask what her power is, what her costume looks like, and who she helps. Draw the costume together.",
+    tip:"Her chosen power usually reflects what she wishes she had more of in real life. Pay attention."
+  },
+  {
+    id:"a_b4", cat:"adventure", emoji:"🍪", title:"Recipe Inventors",
+    ages:[2,5], duration:"15 min",
+    prompt:"Let her invent a snack recipe using only what's in the kitchen. She picks the ingredients, you help measure. Make it together exactly as she designed it, no editing.",
+    tip:"Following her lead in the kitchen — even with weird combinations — says: your ideas are worth executing."
+  },
+  {
+    id:"a_b5", cat:"school", emoji:"🎭", title:"Animal School",
+    ages:[2,5], duration:"10 min",
+    prompt:"She's the teacher, you're a student who is an animal (she picks which one). She has to teach you something. You ask animal-appropriate questions.",
+    tip:"Teaching consolidates learning. Being a slightly difficult student makes it even more fun."
+  },
+];
+
+export const PLAYS_6_10 = [
+  // ── CONFIDENCE ──
+  {
+    id:"b_c1", cat:"confidence", emoji:"🎙️", title:"Two-Minute TED Talk",
+    ages:[6,10], duration:"8 min",
+    prompt:"She picks any topic she cares about — horses, Minecraft, a book, a sport — and has 2 minutes to teach it to you. You ask three genuine questions after.",
+    tip:"The subject doesn't matter. The experience of being listened to like an expert does."
+  },
+  {
+    id:"b_c2", cat:"confidence", emoji:"🪄", title:"What I'm Good At Wall",
+    ages:[6,10], duration:"10 min",
+    prompt:"Give her sticky notes and a wall or door. She fills as many as she can with things she's good at. No skill too small. Then you add ones she missed.",
+    tip:"Push past obvious ones: 'good at noticing when someone's sad' is a skill. Name those."
+  },
+  {
+    id:"b_c3", cat:"confidence", emoji:"🧠", title:"Smartest Person I Know",
+    ages:[6,10], duration:"7 min",
+    prompt:"Ask her: 'What do you know that most people don't?' Listen completely. Then share yours. Ask follow-up questions as if she's being interviewed.",
+    tip:"Kids this age underestimate their own knowledge base. This play corrects that story."
+  },
+  {
+    id:"b_c4", cat:"confidence", emoji:"🏅", title:"Personal Record Day",
+    ages:[6,10], duration:"12 min",
+    prompt:"Pick any physical challenge — most jumping jacks, longest handstand, fastest lap around the yard. Set a personal record. Try to beat it. Celebrate both attempts.",
+    tip:"PRs teach that your only competition is yourself. That's a life skill."
+  },
+  {
+    id:"b_c5", cat:"confidence", emoji:"📣", title:"Opinion Poll",
+    ages:[6,10], duration:"8 min",
+    prompt:"Ask her opinion on 5 things — a family decision, a movie, a rule at school, a news story you describe simply, a hypothetical. Listen fully to each one before responding.",
+    tip:"Asking a kid's genuine opinion on real topics says: your perspective matters here."
+  },
+  // ── RESILIENCE ──
+  {
+    id:"b_r1", cat:"resilience", emoji:"📊", title:"Fail Forward Chart",
+    ages:[6,10], duration:"10 min",
+    prompt:"Draw a simple chart together: left column is a 'fail,' right column is 'what I learned.' Fill in 3 from her week and 3 from yours. Compare your charts.",
+    tip:"When failure has a column on the same chart as learning, it stops being shameful."
+  },
+  {
+    id:"b_r2", cat:"resilience", emoji:"🎮", title:"Hard Level",
+    ages:[6,10], duration:"10 min",
+    prompt:"Talk about something hard she's working on — a skill, a subject, a friendship. Reframe it as a 'hard level' in a game. What does the player need to get to the next level?",
+    tip:"The video game metaphor removes shame and adds agency. She's the player, not the problem."
+  },
+  {
+    id:"b_r3", cat:"resilience", emoji:"🌊", title:"Worry Boat",
+    ages:[6,10], duration:"8 min",
+    prompt:"Tear paper into boats (or use real paper boats). Name a worry on each one and float them in a bowl of water. Watch them slowly sink. Worries don't last forever.",
+    tip:"Physical rituals process anxiety differently than talking. The sinking is the therapy."
+  },
+  {
+    id:"b_r4", cat:"resilience", emoji:"⏪", title:"Hard Thing Hall of Fame",
+    ages:[6,10], duration:"8 min",
+    prompt:"Name 3 hard things she's already gotten through — learning to read, a move, a tough year. Write them on a 'Hall of Fame' paper. What evidence does she have that hard things pass?",
+    tip:"Past resilience is the strongest predictor of future resilience. Make her history visible."
+  },
+  {
+    id:"b_r5", cat:"resilience", emoji:"🌱", title:"Slow Grow",
+    ages:[6,10], duration:"10 min",
+    prompt:"Plant a seed together — in a cup with soil from the yard is fine. Talk about how nothing looks like it's happening for days, then suddenly it grows. What in her life is a slow grow?",
+    tip:"Patience and trust in process are concepts kids absorb through metaphor better than instruction."
+  },
+  // ── EMOTIONS ──
+  {
+    id:"b_e1", cat:"emotions", emoji:"📡", title:"Feeling Broadcast",
+    ages:[6,10], duration:"7 min",
+    prompt:"Pretend you're both reporters on a 'feelings news channel.' She reports on her top 3 feelings today with as many details as possible. You report yours. Questions from the audience.",
+    tip:"Humor and performance make emotional disclosure feel safer for kids who clam up."
+  },
+  {
+    id:"b_e2", cat:"emotions", emoji:"🌡️", title:"Body Weather Report",
+    ages:[6,10], duration:"5 min",
+    prompt:"Ask: 'What's the weather like in your body right now?' (Sunny? Stormy? Foggy? Windy?) She describes it, you describe yours. Ask what would make the weather better.",
+    tip:"Body-based emotional language helps kids who can't name feelings connect to them physically."
+  },
+  {
+    id:"b_e3", cat:"emotions", emoji:"📬", title:"Note in the Lunch Box",
+    ages:[6,10], duration:"5 min",
+    prompt:"Each of you writes a note to the other for tomorrow — could be a joke, a compliment, an 'I'm proud of you,' anything. Exchange them now and save them for tomorrow.",
+    tip:"Anticipating a kind note changes how she enters her day. The writing matters as much as the reading."
+  },
+  {
+    id:"b_e4", cat:"emotions", emoji:"🎭", title:"Emotion Charades",
+    ages:[6,10], duration:"10 min",
+    prompt:"Write 10 emotions on slips of paper. Take turns acting them out without words — but make them specific: 'nervous before a test' not just 'nervous.' Guess and discuss.",
+    tip:"Nuanced emotions — like 'proud but embarrassed' — are hard to name. This play builds that vocabulary."
+  },
+  {
+    id:"b_e5", cat:"emotions", emoji:"🫂", title:"No Words Needed",
+    ages:[6,10], duration:"5 min",
+    prompt:"For 5 minutes, no talking. Sit together. You can draw, build, look out the window, or just be. Set a timer. Reconnect in silence.",
+    tip:"Comfortable silence with a parent is a profound gift. It says: your presence is enough."
+  },
+  // ── SCHOOL ──
+  {
+    id:"b_s1", cat:"school", emoji:"🗺️", title:"Teach the Test",
+    ages:[6,10], duration:"12 min",
+    prompt:"Ask her to teach you whatever she has a test on this week. You're a student who knows nothing. Ask clarifying questions only — never correct, only inquire.",
+    tip:"Teaching activates retrieval practice — one of the most effective study techniques. Bonus: you learn stuff."
+  },
+  {
+    id:"b_s2", cat:"school", emoji:"📰", title:"Dad's Daily News",
+    ages:[6,10], duration:"10 min",
+    prompt:"Share one real, simple news story (age-appropriate). Ask: 'What do you think about that? What's fair? What would you do?' No wrong answers.",
+    tip:"Discussing current events builds critical thinking and makes her feel like her views matter in the real world."
+  },
+  {
+    id:"b_s3", cat:"school", emoji:"💡", title:"What Happens If...",
+    ages:[6,10], duration:"8 min",
+    prompt:"Take turns asking 'what happens if' questions — What if gravity switched off for 1 minute? What if everyone forgot one word? What if dogs could vote? The weirder the better.",
+    tip:"Hypothetical thinking is the foundation of scientific and creative reasoning. Validate every answer."
+  },
+  {
+    id:"b_s4", cat:"school", emoji:"📚", title:"Book Club for Two",
+    ages:[6,10], duration:"15 min",
+    prompt:"She picks a book she loves. You ask her 3 questions like a real book club: What's your favorite part? Which character is most like you? What would you change?",
+    tip:"Taking her literary opinions seriously builds both reading comprehension and confidence."
+  },
+  {
+    id:"b_s5", cat:"school", emoji:"🧮", title:"Math in the Wild",
+    ages:[6,10], duration:"8 min",
+    prompt:"Walk through the house and find math everywhere — tiles, stairs, windows, eggs in the carton. She points out math, you write it as an equation. Who can find the most?",
+    tip:"Kids who see math in the real world are less likely to believe they're 'not a math person.'"
+  },
+  // ── ADVENTURE ──
+  {
+    id:"b_a1", cat:"adventure", emoji:"🗓️", title:"Dad-Daughter Day Plan",
+    ages:[6,10], duration:"10 min",
+    prompt:"She gets to plan an entire day for the two of you — start to finish. You write down every choice she makes. Then pick ONE item from her plan and do it this week.",
+    tip:"Following through on her plan — even one thing — says: your vision shapes reality."
+  },
+  {
+    id:"b_a2", cat:"adventure", emoji:"🧑‍🍳", title:"Breakfast Experiment",
+    ages:[6,10], duration:"20 min",
+    prompt:"She designs a new breakfast using only what you have. She's the head chef, you're the sous chef. You do exactly what she says. Eat whatever it turns out to be together.",
+    tip:"Creative authority in the kitchen at this age builds confidence that transfers to everything else."
+  },
+  {
+    id:"b_a3", cat:"adventure", emoji:"🎨", title:"Art Trade",
+    ages:[6,10], duration:"15 min",
+    prompt:"Each of you makes art for the other person — can be a drawing, a collage, a sculpture from household items. Present it as a gift with an artist's statement.",
+    tip:"Making something for someone is one of the earliest forms of emotional intelligence."
+  },
+  {
+    id:"b_a4", cat:"adventure", emoji:"🚶", title:"Neighborhood Mythology",
+    ages:[6,10], duration:"20 min",
+    prompt:"Walk your block and invent stories about every house or landmark: who lives there, what magic happens inside, what the tree has seen. She leads the storytelling.",
+    tip:"Turning familiar things into stories builds narrative intelligence and makes ordinary life feel alive."
+  },
+  {
+    id:"b_a5", cat:"adventure", emoji:"🏔️", title:"The Challenge Jar",
+    ages:[6,10], duration:"10 min",
+    prompt:"Write 10 mini challenges on slips of paper (do 20 jumping jacks, balance a book on your head, say something kind about a classmate, etc.). Pick one a day for a week.",
+    tip:"The jar creates ongoing momentum. The physical challenges build the habit of doing the relational ones."
+  },
+  // ── BONUS ──
+  {
+    id:"b_b1", cat:"confidence", emoji:"✉️", title:"Letter from Future Dad",
+    ages:[6,10], duration:"10 min",
+    prompt:"Write her a letter as 'future dad' — 10 years from now — describing the woman you're watching her become. Read it out loud to her.",
+    tip:"Articulating your belief in her future self is one of the most powerful things a father can do."
+  },
+  {
+    id:"b_b2", cat:"emotions", emoji:"🌟", title:"Gratitude Duel",
+    ages:[6,10], duration:"5 min",
+    prompt:"Take turns saying what you're grateful for until one of you runs out. Keep score. Whoever lists more 'wins' — but celebrate the total together.",
+    tip:"Framing gratitude as a competition gets kids genuinely trying to think of more. It works."
+  },
+  {
+    id:"b_b3", cat:"resilience", emoji:"🎯", title:"One Degree Better",
+    ages:[6,10], duration:"7 min",
+    prompt:"Pick a skill she's been working on. Practice together for exactly 5 minutes. Then ask: 'Are you one degree better than when we started?' Celebrate yes.",
+    tip:"Small, measurable improvement beats 'try harder' every time. This builds a growth identity."
+  },
+  {
+    id:"b_b4", cat:"school", emoji:"🔭", title:"Ask a Better Question",
+    ages:[6,10], duration:"8 min",
+    prompt:"Start with a question she has about anything. Then ask: 'How could we make that question even bigger?' Keep expanding the question 5 times. See where you end up.",
+    tip:"Question expansion is a research skill. It also teaches her that curiosity has no ceiling."
+  },
+  {
+    id:"b_b5", cat:"adventure", emoji:"🌅", title:"Sunrise Promise",
+    ages:[6,10], duration:"15 min",
+    prompt:"Wake up early enough to watch the sunrise together. Each make one promise for the day — not a big one, just something kind or brave. Check in at dinner.",
+    tip:"Shared early mornings create a different kind of intimacy. Rare is memorable."
+  },
+];
+
+export const PLAYS_11_13 = [
+  // ── CONFIDENCE ──
+  {
+    id:"c_c1", cat:"confidence", emoji:"🎤", title:"The Hardest Yes",
+    ages:[11,13], duration:"10 min",
+    prompt:"Ask her: 'What's something you want to do but keep talking yourself out of?' Listen fully. Then ask: 'What would it take to say yes?' Don't solve it. Just map it.",
+    tip:"At this age, the gap between wanting and trying is filled with fear of judgment. Naming it helps."
+  },
+  {
+    id:"c_c2", cat:"confidence", emoji:"🪞", title:"What She Can't See",
+    ages:[11,13], duration:"8 min",
+    prompt:"Tell her three things you see in her that she probably doesn't see in herself. Be specific with evidence. Then ask what SHE sees when she looks in the mirror.",
+    tip:"Don't argue with her self-perception. Hold both truths: what she sees AND what you see."
+  },
+  {
+    id:"c_c3", cat:"confidence", emoji:"📋", title:"Personal Board of Directors",
+    ages:[11,13], duration:"12 min",
+    prompt:"Ask: if she had a 'board of directors' for her life — 5 people whose advice she'd trust — who would be on it and why? What would each person tell her right now?",
+    tip:"Helping her identify trusted voices outside your home is one of the most protective things you can do."
+  },
+  {
+    id:"c_c4", cat:"confidence", emoji:"🧭", title:"Values Sort",
+    ages:[11,13], duration:"12 min",
+    prompt:"Write 20 values on slips of paper (kindness, ambition, loyalty, creativity, etc.). She sorts them into: 'very me,' 'kind of me,' 'not really me.' You do the same. Compare.",
+    tip:"Middle school is when identity gets unstable. Anchoring to her own values gives her ground to stand on."
+  },
+  {
+    id:"c_c5", cat:"confidence", emoji:"🗣️", title:"Speak Up Rehearsal",
+    ages:[11,13], duration:"10 min",
+    prompt:"Name a situation where she found it hard to speak up recently. Roleplay it — she practices saying what she wanted to say while you play the other person. Try it 3 different ways.",
+    tip:"Rehearsal reduces the gap between knowing what to say and actually saying it. Practice is the play."
+  },
+  // ── RESILIENCE ──
+  {
+    id:"c_r1", cat:"resilience", emoji:"📉", title:"The Dip",
+    ages:[11,13], duration:"10 min",
+    prompt:"Ask her to draw a timeline of the past year — peaks (high points) and dips (hard moments). Talk about one dip in detail. What got her to the next peak?",
+    tip:"The goal isn't to re-experience pain — it's to show her she has already survived things."
+  },
+  {
+    id:"c_r2", cat:"resilience", emoji:"🧩", title:"Control Split",
+    ages:[11,13], duration:"8 min",
+    prompt:"Name a stressor she's dealing with. Together, list everything about it she can control and everything she can't. Circle the control column. That's where her energy belongs.",
+    tip:"Middle schoolers spend enormous energy on what they can't control. This practice is a life tool."
+  },
+  {
+    id:"c_r3", cat:"resilience", emoji:"🔋", title:"Energy Audit",
+    ages:[11,13], duration:"10 min",
+    prompt:"List everything in her week — school, activities, friendships, screens, family. Rate each one: gives energy, neutral, or drains. What does the list tell her?",
+    tip:"Teaching her to notice energy drain at 12 prevents burnout at 22. This is real life management."
+  },
+  {
+    id:"c_r4", cat:"resilience", emoji:"🌋", title:"Pressure Valve",
+    ages:[11,13], duration:"8 min",
+    prompt:"Give her 3 minutes to vent about anything with zero interruption — school, friendships, whatever. You're not allowed to respond except with 'I hear you.' Then switch.",
+    tip:"Uninterrupted venting releases pressure that otherwise becomes anxiety or shutdown. Hold the silence."
+  },
+  {
+    id:"c_r5", cat:"resilience", emoji:"💌", title:"Letter to Younger Self",
+    ages:[11,13], duration:"12 min",
+    prompt:"She writes a short letter to herself at age 7 — what would she want younger-her to know? You write one to yourself at 13. Read them to each other.",
+    tip:"Wisdom-writing activates perspective and compassion — for others AND for herself."
+  },
+  // ── EMOTIONS ──
+  {
+    id:"c_e1", cat:"emotions", emoji:"🎭", title:"Behind the Face",
+    ages:[11,13], duration:"8 min",
+    prompt:"Ask: 'What face do you put on at school that isn't really how you feel?' Name the inside feeling. Name the outside face. You share yours too.",
+    tip:"Middle school is performance. Naming the gap between inside and outside is enormous relief."
+  },
+  {
+    id:"c_e2", cat:"emotions", emoji:"📱", title:"Scroll Audit",
+    ages:[11,13], duration:"12 min",
+    prompt:"Each of you scrolls social media for 3 minutes and notices how you feel after each post. Write down: better, worse, neutral. Compare results. No lectures.",
+    tip:"The goal is observation, not prohibition. Helping her notice the effect herself is more powerful than rules."
+  },
+  {
+    id:"c_e3", cat:"emotions", emoji:"🌊", title:"Anger Map",
+    ages:[11,13], duration:"10 min",
+    prompt:"Talk about a recent moment she was angry. Map it: what happened → what she thought → what she felt in her body → what she did. Where could the map have gone differently?",
+    tip:"Anger isn't the problem. Teaching her to map it gives her agency over what happens next."
+  },
+  {
+    id:"c_e4", cat:"emotions", emoji:"🧘", title:"4-7-8 Together",
+    ages:[11,13], duration:"5 min",
+    prompt:"Breathe together: inhale 4 counts, hold 7, exhale 8. Three rounds. Then ask: 'What do you notice different in your body?' No conversation until after the breathing.",
+    tip:"4-7-8 breathing activates the parasympathetic nervous system. Doing it together normalizes the tool."
+  },
+  {
+    id:"c_e5", cat:"emotions", emoji:"🗝️", title:"The Thing I Haven't Said",
+    ages:[11,13], duration:"10 min",
+    prompt:"Both of you finish the sentence: 'Something I haven't said to you lately that I want to say is...' No requirements. No pressure. Whatever comes is right.",
+    tip:"Create the invitation and then wait. What she brings to this is something she's been carrying."
+  },
+  // ── SCHOOL ──
+  {
+    id:"c_s1", cat:"school", emoji:"🧪", title:"Hypothesis Life",
+    ages:[11,13], duration:"10 min",
+    prompt:"Apply the scientific method to a life question she's wrestling with: 'If I [do X], then [Y will happen] because [Z].' Test it this week. Report back.",
+    tip:"Turning life decisions into experiments removes the fear of being wrong. Wrong is just data."
+  },
+  {
+    id:"c_s2", cat:"school", emoji:"🏛️", title:"Debate Your Dinner",
+    ages:[11,13], duration:"12 min",
+    prompt:"Pick a topic — school rule, a current event, a family policy. She argues one side, you argue the other. Then SWAP positions and argue the other side.",
+    tip:"Arguing both sides is the core of critical thinking. It also builds empathy."
+  },
+  {
+    id:"c_s3", cat:"school", emoji:"📊", title:"Dream Career Math",
+    ages:[11,13], duration:"12 min",
+    prompt:"She names any career that interests her. Research the path together: what does it take, how long, what skills? No judgment about the career choice. Just map the road.",
+    tip:"Many kids at this age kill career dreams before they start because they seem impossible. Map beats dreams every time."
+  },
+  {
+    id:"c_s4", cat:"school", emoji:"✍️", title:"One Page, Big Idea",
+    ages:[11,13], duration:"15 min",
+    prompt:"She writes one page about something she cares deeply about — a problem in the world, an idea she has, something she thinks is unfair. You read it and ask 3 questions only.",
+    tip:"Writing to be read — not graded — is a completely different experience. It builds real voice."
+  },
+  {
+    id:"c_s5", cat:"school", emoji:"🌐", title:"One World Problem",
+    ages:[11,13], duration:"10 min",
+    prompt:"Pick one global problem together. Each name two things a person her age could actually do about it. Don't stop at 'I can't do anything.' Push past that.",
+    tip:"Agency over big problems is not naive at 12. It's the beginning of leadership."
+  },
+  // ── ADVENTURE ──
+  {
+    id:"c_a1", cat:"adventure", emoji:"🎬", title:"Mini Documentary",
+    ages:[11,13], duration:"20 min",
+    prompt:"She makes a 2-minute documentary about anything in or around the house — a pet, a plant, a person, a room. You're the camera person. She directs, narrates, and edits mentally.",
+    tip:"Directing requires confidence, observation, and voice. All three things she needs more of."
+  },
+  {
+    id:"c_a2", cat:"adventure", emoji:"📍", title:"Bucket List Build",
+    ages:[11,13], duration:"12 min",
+    prompt:"Each make a bucket list of 10 things you want to do before you're 30. Share them. Find one overlap. Commit to making that one happen together.",
+    tip:"Shared goals at this age create connection threads that hold through the harder teen years."
+  },
+  {
+    id:"c_a3", cat:"adventure", emoji:"🎤", title:"Open Mic Night",
+    ages:[11,13], duration:"15 min",
+    prompt:"Both prepare a 2-minute 'act' — could be a joke, poem, song, speech, magic trick, or dramatic reading. Perform for each other in the living room.",
+    tip:"Voluntary performance in a safe audience of one is how stage fright gets dismantled."
+  },
+  {
+    id:"c_a4", cat:"adventure", emoji:"🚌", title:"Random Destination",
+    ages:[11,13], duration:"30 min",
+    prompt:"Get in the car. She picks left or right at every turn for 10 minutes. Wherever you end up, find one interesting thing. Walk around for 10 minutes, then navigate home.",
+    tip:"Getting 'lost' on purpose teaches her that unknown territory is okay. You're modeling that together."
+  },
+  {
+    id:"c_a5", cat:"adventure", emoji:"🧠", title:"If I Ran the School",
+    ages:[11,13], duration:"12 min",
+    prompt:"She's the new school principal. What are the first 5 rules she'd change and why? What would she add? What would she cut? You're the school board — ask hard questions.",
+    tip:"Critiquing institutions is a sign of civic intelligence. Take her proposals seriously."
+  },
+  // ── BONUS ──
+  {
+    id:"c_b1", cat:"confidence", emoji:"🏋️", title:"Hard Thing Weekly",
+    ages:[11,13], duration:"8 min",
+    prompt:"Both commit to one hard thing this week — not a chore, something that makes you uncomfortable. Check in at the end of the week. Did you do it? What happened?",
+    tip:"Accountability together removes shame from the effort. You're not coaching her — you're doing it WITH her."
+  },
+  {
+    id:"c_b2", cat:"emotions", emoji:"🌙", title:"What I Worry About at 3 AM",
+    ages:[11,13], duration:"10 min",
+    prompt:"Ask: 'What's the thing that wakes you up at 3 AM?' You share yours first. No minimizing, no fixing. Just honest comparison.",
+    tip:"When Dad shares real worries, she learns two things: I'm not alone, and this is survivable."
+  },
+  {
+    id:"c_b3", cat:"resilience", emoji:"🎖️", title:"Hardest Year",
+    ages:[11,13], duration:"12 min",
+    prompt:"Each of you describe your hardest year so far. What made it hard? What did you find out about yourself? What would you tell someone going through the same thing?",
+    tip:"Naming the hardest year gives it a boundary — it was THAT year, not all years."
+  },
+  {
+    id:"c_b4", cat:"school", emoji:"🧭", title:"Mentor Search",
+    ages:[11,13], duration:"10 min",
+    prompt:"Ask: 'If you could spend one hour with anyone alive, asking about their job/life, who would it be?' Research that person together for 5 minutes. What's one question she'd ask?",
+    tip:"Teaching her to seek mentors at 12 sets a habit that will matter more than any grade."
+  },
+  {
+    id:"c_b5", cat:"adventure", emoji:"🌃", title:"City After Dark",
+    ages:[11,13], duration:"25 min",
+    prompt:"Drive or walk somewhere in your city at night that looks different after dark. Observe it together. What changes? What stays the same? What story does this place have?",
+    tip:"Sharing a slightly unusual experience builds the kind of trust that makes her come to you for the big stuff."
+  },
+];
+
+export const PLAYS_14_18 = [
+  // ── CONFIDENCE ──
+  {
+    id:"d_c1", cat:"confidence", emoji:"🪪", title:"The Story I Tell Myself",
+    ages:[14,18], duration:"12 min",
+    prompt:"Ask her: 'What's the story you tell yourself about who you are?' She names it. Then ask: 'Where did that story come from?' You share yours too. Challenge each other gently.",
+    tip:"Teenagers run on narrative identity. Naming the story is the first step to choosing a better one."
+  },
+  {
+    id:"d_c2", cat:"confidence", emoji:"🧭", title:"The 3 AM Question",
+    ages:[14,18], duration:"12 min",
+    prompt:"Ask: 'When you imagine your life at 30 and you feel proud — what does it look like?' Don't steer. Don't offer careers. Just ask follow-up questions about her vision.",
+    tip:"Her 3 AM vision is more honest than her guidance counselor's spreadsheet. Take it seriously."
+  },
+  {
+    id:"d_c3", cat:"confidence", emoji:"🗣️", title:"Hard Conversation Rehearsal",
+    ages:[14,18], duration:"12 min",
+    prompt:"Is there a hard conversation she's avoiding — with a friend, teacher, or you? Roleplay it. She practices saying exactly what she needs to say. You play the other person.",
+    tip:"The reason people avoid hard conversations is they don't have a script. Rehearsal is the fix."
+  },
+  {
+    id:"d_c4", cat:"confidence", emoji:"🔍", title:"Evidence vs. Story",
+    ages:[14,18], duration:"10 min",
+    prompt:"She names something negative she believes about herself. Together, list actual evidence for AND against it, like a court case. What does the evidence actually say?",
+    tip:"This is cognitive reframing, and it works. The goal isn't to convince her — it's to show her the full evidence."
+  },
+  {
+    id:"d_c5", cat:"confidence", emoji:"📸", title:"Best Self Archive",
+    ages:[14,18], duration:"10 min",
+    prompt:"Together, scroll through her phone photos and yours. Pull out 5 that capture a moment she was fully herself — happy, confident, in her element. Write a caption for each.",
+    tip:"The archive of best-self moments is something she can return to when the inner critic gets loud."
+  },
+  // ── RESILIENCE ──
+  {
+    id:"d_r1", cat:"resilience", emoji:"📉", title:"The Rock Bottom Protocol",
+    ages:[14,18], duration:"12 min",
+    prompt:"Ask: 'If things got really hard — if you were overwhelmed and didn't know what to do — what would your plan be?' Build that plan together: people, actions, anchors.",
+    tip:"Having a bad-day plan before you need it is like having a fire exit. It changes everything."
+  },
+  {
+    id:"d_r2", cat:"resilience", emoji:"🔄", title:"Reframe Race",
+    ages:[14,18], duration:"10 min",
+    prompt:"She names 3 things she's currently frustrated or stressed about. For each one, race to find the most creative honest reframe. Not toxic positivity — a real alternative angle.",
+    tip:"Reframing isn't denial. It's choosing which story gets your attention. That's a learnable skill."
+  },
+  {
+    id:"d_r3", cat:"resilience", emoji:"🏔️", title:"Suffering Has an Expiration Date",
+    ages:[14,18], duration:"10 min",
+    prompt:"Name something painful she went through in the last 3 years. Ask: 'Are you still in it?' Usually: no. Map the arc from in-it to through-it. What made the difference?",
+    tip:"Teenagers believe current pain is permanent. Evidence from their own life proves otherwise."
+  },
+  {
+    id:"d_r4", cat:"resilience", emoji:"🧱", title:"Unbothered Practice",
+    ages:[14,18], duration:"10 min",
+    prompt:"Name 3 things other people think about her that she tends to let live in her head rent-free. For each one: is it true? Does it matter? What would 'unbothered' look like?",
+    tip:"This isn't about not caring — it's about selecting carefully what gets power. Huge skill at 16."
+  },
+  {
+    id:"d_r5", cat:"resilience", emoji:"⚡", title:"Post-Traumatic Growth",
+    ages:[14,18], duration:"12 min",
+    prompt:"Ask: 'What's the hardest thing you've been through that also, somehow, made you better or stronger?' Don't force a silver lining. Just hold space for both truths.",
+    tip:"Naming growth from hardship isn't minimizing pain. It's refusing to let suffering have the last word."
+  },
+  // ── EMOTIONS ──
+  {
+    id:"d_e1", cat:"emotions", emoji:"🧊", title:"Cool-Down Protocol",
+    ages:[14,18], duration:"8 min",
+    prompt:"Together, build her personal 'cool-down protocol' — the specific sequence she can use when overwhelmed or furious. Real tools: movement, breath, exit phrases, etc.",
+    tip:"Having a personal protocol before the storm means she doesn't have to think when she can't think."
+  },
+  {
+    id:"d_e2", cat:"emotions", emoji:"🌐", title:"Comparison Detox",
+    ages:[14,18], duration:"10 min",
+    prompt:"Ask: 'Who do you most compare yourself to and what does that do to how you feel?' You share yours. Then: what would it cost to stop making that comparison for one week?",
+    tip:"Naming the comparison object defuses it. You can't manage what you can't see."
+  },
+  {
+    id:"d_e3", cat:"emotions", emoji:"📖", title:"The Unsaid Stuff",
+    ages:[14,18], duration:"12 min",
+    prompt:"Both of you write one thing you've wanted to say to the other but haven't. Fold the papers. Exchange without reading out loud first. Sit with it. Then talk.",
+    tip:"Written vulnerability lowers the stakes enough for truth to show up. This one can change things."
+  },
+  {
+    id:"d_e4", cat:"emotions", emoji:"🔋", title:"What Fills You Up",
+    ages:[14,18], duration:"10 min",
+    prompt:"List everything she does in a week. Rate each one: drains me, neutral, fills me up. What does the pattern say? What one thing could shift to get more 'fills me up'?",
+    tip:"Teenagers who can identify and protect their energy sources are far less prone to burnout and depression."
+  },
+  {
+    id:"d_e5", cat:"emotions", emoji:"🤝", title:"The Repair Play",
+    ages:[14,18], duration:"12 min",
+    prompt:"Is there any tension between you right now — old or new? Name it. Each share your experience of it without defending. Then: what would repair look like?",
+    tip:"Modeling repair is one of the most important things a dad can do. The relationship matters more than being right."
+  },
+  // ── SCHOOL ──
+  {
+    id:"d_s1", cat:"school", emoji:"💼", title:"The Informational Interview",
+    ages:[14,18], duration:"15 min",
+    prompt:"She names any career or field she's curious about. You help her identify one person who does it. She writes 5 questions she'd ask. You roleplay the interview.",
+    tip:"Informational interviews are the highest-ROI career tool. Teaching her now is a gift she'll use forever."
+  },
+  {
+    id:"d_s2", cat:"school", emoji:"📝", title:"Essay Counter-Argument",
+    ages:[14,18], duration:"12 min",
+    prompt:"She states a position she holds strongly. You argue the other side as convincingly as you can. Then you swap. Goal: to find the strongest counter-argument, not to win.",
+    tip:"The strongest thinkers can steel-man the opposing view. This is that skill."
+  },
+  {
+    id:"d_s3", cat:"school", emoji:"🌐", title:"Build the Case",
+    ages:[14,18], duration:"12 min",
+    prompt:"She picks a cause she cares about. Together, build the strongest possible argument for it: evidence, examples, counter-arguments addressed. Then critique it together.",
+    tip:"Learning to argue for what she believes builds both competence and commitment."
+  },
+  {
+    id:"d_s4", cat:"school", emoji:"📊", title:"Financial Map",
+    ages:[14,18], duration:"15 min",
+    prompt:"Walk her through the basics of your family's real financial life — income, expenses, savings. Not the numbers necessarily, but the structure and decisions. Ask her questions.",
+    tip:"Financial literacy is a confidence issue as much as a math issue. Demystifying it now changes her relationship with money."
+  },
+  {
+    id:"d_s5", cat:"school", emoji:"🎓", title:"Why College (or Why Not)",
+    ages:[14,18], duration:"15 min",
+    prompt:"Have the honest conversation: what's the actual case for the path she's considering after high school? Not what she 'should' do — what the evidence says about her specific path.",
+    tip:"She needs you to think through this WITH her, not to tell her what to do. Thinking together is the play."
+  },
+  // ── ADVENTURE ──
+  {
+    id:"d_a1", cat:"adventure", emoji:"🚗", title:"Long Drive, No Destination",
+    ages:[14,18], duration:"45 min",
+    prompt:"Get in the car with no plan. She controls the music. You drive wherever feels right. No phones except for music. Talk, or don't. Just be in motion together.",
+    tip:"The car is one of the last sacred spaces teenagers actually talk. Protect it."
+  },
+  {
+    id:"d_a2", cat:"adventure", emoji:"🌍", title:"One Year, One Place",
+    ages:[14,18], duration:"12 min",
+    prompt:"If she could spend one year anywhere in the world doing anything, what would it be? Plan it in as much detail as you can: where, how, with whom, what she'd do, what she'd learn.",
+    tip:"Detailed dreaming is practice for the planning muscle. Let it be completely real for the duration of the conversation."
+  },
+  {
+    id:"d_a3", cat:"adventure", emoji:"🍽️", title:"Nice Dinner, Real Talk",
+    ages:[14,18], duration:"60 min",
+    prompt:"Take her to a restaurant she'd actually choose. No phones on the table. Ask: 'What's the most important thing happening in your life right now that I don't know about?'",
+    tip:"The venue signals: you're worth a real investment of time and attention. The question signals: I actually want to know."
+  },
+  {
+    id:"d_a4", cat:"adventure", emoji:"📷", title:"Photo Essay",
+    ages:[14,18], duration:"25 min",
+    prompt:"Both spend 15 minutes photographing 'your world right now' — anything that captures your life this week. Share your photos like a gallery show. Ask about each choice.",
+    tip:"What a teenager photographs reveals far more than what they say in conversation."
+  },
+  {
+    id:"d_a5", cat:"adventure", emoji:"🌄", title:"The Big Question Walk",
+    ages:[14,18], duration:"30 min",
+    prompt:"Take a walk with one rule: only big questions allowed. No small talk. Start with: 'What do you think happens after we die?' or 'What does a good life actually look like?' Alternate questions.",
+    tip:"Teenagers who know their dad thinks about big questions are more likely to come to him with their own."
+  },
+  // ── BONUS ──
+  {
+    id:"d_b1", cat:"confidence", emoji:"🔥", title:"The Thing Only You Can Do",
+    ages:[14,18], duration:"10 min",
+    prompt:"Ask: 'What do you think the world needs that only a person exactly like you could give it?' Sit with the question for a full minute before answering. You share too.",
+    tip:"This is a purpose question, not a career question. The difference matters enormously at 16."
+  },
+  {
+    id:"d_b2", cat:"emotions", emoji:"💔", title:"Dad's Hardest Moment",
+    ages:[14,18], duration:"15 min",
+    prompt:"Share one of the genuinely hardest moments of your life — not a polished story, a real one. How did it change you? What do you wish someone had said to you?",
+    tip:"Vulnerability about your own hard moments is the most trust-building thing a father can offer a teenage daughter."
+  },
+  {
+    id:"d_b3", cat:"resilience", emoji:"🌅", title:"The Person on the Other Side",
+    ages:[14,18], duration:"12 min",
+    prompt:"Name the hardest thing she's currently going through. Ask her to describe the version of herself who has already gotten through it. What is that person like? What does she know?",
+    tip:"Talking to future-self who survived creates psychological distance from current pain. It's a powerful tool."
+  },
+  {
+    id:"d_b4", cat:"school", emoji:"📬", title:"Letter to My Professor",
+    ages:[14,18], duration:"12 min",
+    prompt:"She writes a one-page letter to a college professor in a field she's interested in, introducing herself and asking a genuine question. You edit it together. Optionally send it.",
+    tip:"Actually sending this is a confidence act that gets a response 30% of the time. Either way, she wrote it."
+  },
+  {
+    id:"d_b5", cat:"adventure", emoji:"🌙", title:"Last Conversation of the Day",
+    ages:[14,18], duration:"10 min",
+    prompt:"Make it a habit: the last 10 minutes before she sleeps, you check in. No agenda. No problem-solving unless she asks. Just: 'How are you actually doing today?' Then listen.",
+    tip:"Consistency beats intensity. Ten minutes every night does more than one long talk a month."
+  },
+];
+
+// ── COMBINED EXPORT ──
+export const ALL_NEW_PLAYS = [
+  ...PLAYS_2_5,
+  ...PLAYS_6_10,
+  ...PLAYS_11_13,
+  ...PLAYS_14_18,
+];
+
+// ── STATS ──
+// PLAYS_2_5:   30 plays
+// PLAYS_6_10:  30 plays
+// PLAYS_11_13: 30 plays
+// PLAYS_14_18: 30 plays
+// TOTAL:       120 plays
