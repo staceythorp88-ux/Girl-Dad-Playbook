@@ -16,6 +16,15 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### GirlDad Playbook (`artifacts/girldad-playbook`)
+- React + Vite single-page app (preview path: `/`)
+- No backend — all state persisted to localStorage
+- Features: onboarding, today's play, play library, saved plays, reminders, kids profiles
+- Free vs. Premium paywall gate
+- Technologies: React, framer-motion, Tailwind CSS, Playfair Display + Lora + DM Sans fonts
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
