@@ -613,15 +613,15 @@ export default function Home() {
   const NAV = [
     { id: "home" as const, icon: "🏈", label: "Today" },
     { id: "saved" as const, icon: "📌", label: "Saved" },
-    { id: "reminders" as const, icon: "⚙️", label: "Settings" },
-    { id: "kids" as const, icon: "👧", label: "Kids" },
+    { id: "reminders" as const, icon: "🔔", label: "Reminders" },
+    { id: "kids" as const, icon: "⚙️", label: "Settings" },
   ];
 
   const tabTitle: Record<string, JSX.Element> = {
     home: <>Today's <em className="not-italic" style={{ color: "#f5c048" }}>Play</em></>,
     saved: <>Your <em className="not-italic" style={{ color: "#f5c048" }}>Saves</em></>,
-    reminders: <><em className="not-italic" style={{ color: "#f5c048" }}>Settings</em></>,
-    kids: <>Your <em className="not-italic" style={{ color: "#f5c048" }}>Kids</em></>,
+    reminders: <><em className="not-italic" style={{ color: "#f5c048" }}>Reminders</em></>,
+    kids: <><em className="not-italic" style={{ color: "#f5c048" }}>Settings</em></>,
   };
 
   return (
