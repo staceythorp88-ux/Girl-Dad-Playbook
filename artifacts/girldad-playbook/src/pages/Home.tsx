@@ -391,13 +391,32 @@ function SavedTab({ saved, completed, onComplete, onSave }: {
 }
 
 /* ── Reminders Tab ── */
-function RemindersTab({ isPremium, settings, onToggle, onUpgrade }: {
+function RemindersTab({ isPremium, settings, onToggle, onUpgrade, ageFilter, onAgeChange }: {
   isPremium: boolean; settings: Reminders;
   onToggle: (key: string, val?: string | boolean) => void; onUpgrade: () => void;
+  ageFilter: string; onAgeChange: (age: string) => void;
 }) {
   const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] as const;
   return (
     <div className="px-3.5 pt-4 space-y-3">
+      <div className="bg-white rounded-2xl p-4" style={{ boxShadow: "0 2px 10px rgba(15,30,53,.06)" }}>
+        <h3 className="font-display font-bold mb-0.5" style={{ fontSize: 15, color: "#0f1e35" }}>Daughter's Age</h3>
+        <p className="text-xs mb-3" style={{ color: "#7a8599" }}>Filter plays to match her age group.</p>
+        <div className="grid grid-cols-2 gap-2">
+          {AGE_RANGES.map(r => (
+            <button key={r.id} data-testid={`age-filter-${r.id}`}
+              onClick={() => onAgeChange(r.id)}
+              className="py-2.5 px-3 rounded-xl text-xs font-semibold border-2 transition-all cursor-pointer text-left"
+              style={{
+                borderColor: ageFilter === r.id ? "#0f1e35" : "#e4d5be",
+                background: ageFilter === r.id ? "#0f1e35" : "transparent",
+                color: ageFilter === r.id ? "#f5c048" : "#243d5e"
+              }}>
+              {r.label}
+            </button>
+          ))}
+        </div>
+      </div>
       <div className="bg-white rounded-2xl p-4" style={{ boxShadow: "0 2px 10px rgba(15,30,53,.06)" }}>
         <h3 className="font-display font-bold mb-0.5" style={{ fontSize: 15, color: "#0f1e35" }}>Daily Reminder</h3>
         <p className="text-xs mb-4" style={{ color: "#7a8599" }}>Get nudged to run today's play with your daughter.</p>
@@ -635,26 +654,6 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Age filter bar */}
-      {tab === "home" && (
-        <div className="pt-1.5 pb-0.5" style={{ background: "#1a2f4a" }}>
-          <div className="flex gap-1.5 px-3.5 pb-2 overflow-x-auto" style={{ scrollbarWidth: "none" }}>
-            {AGE_RANGES.map(r => (
-              <button key={r.id} data-testid={`age-filter-${r.id}`}
-                onClick={() => setAgeFilter(r.id)}
-                className="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border cursor-pointer transition-all"
-                style={{
-                  background: ageFilter === r.id ? "#e8a020" : "rgba(255,255,255,.07)",
-                  borderColor: ageFilter === r.id ? "#e8a020" : "rgba(255,255,255,.07)",
-                  color: ageFilter === r.id ? "#0f1e35" : "rgba(255,255,255,.6)"
-                }}>
-                {r.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
       {/* Nav */}
       <div className="flex gap-0.5 px-0.5 py-0.5" style={{ background: "#1a2f4a" }}>
         {NAV.map(n => (
@@ -673,10 +672,10 @@ export default function Home() {
       </div>
 
       {/* Content scroll area */}
-      <div className="overflow-y-auto pb-8" style={{ height: "calc(100vh - 176px)", WebkitOverflowScrolling: "touch" }}>
+      <div className="overflow-y-auto pb-8" style={{ height: "calc(100vh - 136px)", WebkitOverflowScrolling: "touch" }}>
         {tab === "home" && <HomeTab isPremium={isPremium} ageFilter={ageFilter} completed={completed} saved={saved} onComplete={handleComplete} onSave={handleSave} onUpgrade={() => setShowPW(true)} />}
         {tab === "saved" && <SavedTab saved={saved} completed={completed} onComplete={handleComplete} onSave={handleSave} />}
-        {tab === "reminders" && <RemindersTab isPremium={isPremium} settings={reminders} onToggle={toggleReminder} onUpgrade={() => setShowPW(true)} />}
+        {tab === "reminders" && <RemindersTab isPremium={isPremium} settings={reminders} onToggle={toggleReminder} onUpgrade={() => setShowPW(true)} ageFilter={ageFilter} onAgeChange={setAgeFilter} />}
         {tab === "kids" && <KidsTab isPremium={isPremium} kids={kids} activeKid={activeKid} onSelectKid={setActiveKid} onAddKid={addKid} onUpgrade={() => setShowPW(true)} />}
       </div>
 
