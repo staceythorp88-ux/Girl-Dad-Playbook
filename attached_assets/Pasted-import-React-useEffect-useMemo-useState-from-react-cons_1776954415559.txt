@@ -1,0 +1,221 @@
+import React, { useEffect, useMemo, useState } from "react";
+
+const PLAYS = [
+  {id:1, ageRanges:["2-5","6-10"], title:"Notice effort", say:"You worked hard on that.", doThis:"Say it when she finishes anything.", why:"Effort praise builds confidence.", category:"Say This"},
+  {id:2, ageRanges:["2-5","6-10"], title:"Offer backup", say:"I know you can do it.", doThis:"Say it before she asks for help.", why:"Support before doubt matters.", category:"Say This"},
+  {id:3, ageRanges:["2-5","6-10"], title:"Let her lead", say:"You show me how.", doThis:"Let her teach you something.", why:"Leadership grows confidence.", category:"Ask This"},
+  {id:4, ageRanges:["2-5","6-10","11-13"], title:"Best part of today", say:"What was the best part of your day?", doThis:"Ask in the truck or at supper.", why:"Connection does not need a big moment.", category:"Ask This"},
+  {id:5, ageRanges:["6-10","11-13","14-18"], title:"Normalize mistakes", say:"I mess stuff up too.", doThis:"Use it after a setback.", why:"Failure feels survivable.", category:"Say This"},
+  {id:6, ageRanges:["6-10","11-13","14-18"], title:"Respect her thinking", say:"What do you think?", doThis:"Ask before giving advice.", why:"Being consulted builds confidence.", category:"Ask This"},
+  {id:7, ageRanges:["11-13","14-18"], title:"Character praise", say:"You’ve got good judgment.", doThis:"Use after a good choice.", why:"Character praise sticks.", category:"Say This"},
+  {id:8, ageRanges:["2-5","6-10"], title:"Five-second roughhouse", say:"Ready? One tickle attack.", doThis:"Five seconds, then stop.", why:"Play builds closeness.", category:"Do This"},
+  {id:9, ageRanges:["11-13","14-18"], title:"Quiet support", say:"Brought you a snack.", doThis:"Drop it off, no speech.", why:"Support can be understated.", category:"Do This"},
+  {id:10, ageRanges:["6-10","11-13"], title:"Point out grit", say:"You stuck with it.", doThis:"Notice persistence specifically.", why:"Grit is identity-building.", category:"Say This"},
+  {id:11, ageRanges:["14-18"], title:"Trust signal", say:"I trust your judgment.", doThis:"Use when giving responsibility.", why:"Trust builds maturity.", category:"Say This"},
+  {id:12, ageRanges:["2-5","6-10"], title:"Navigator", say:"You’re navigator today.", doThis:"Let her give directions.", why:"Tiny responsibility matters.", category:"Do This"},
+  {id:13, ageRanges:["6-10","11-13","14-18"], title:"After frustration", say:"Yeah, I’d be frustrated too.", doThis:"Validate before fixing.", why:"Feeling understood matters.", category:"Say This"},
+  {id:14, ageRanges:["11-13","14-18"], title:"Ask for advice", say:"What would you do if you were me?", doThis:"Ask her opinion genuinely.", why:"Being valued builds confidence.", category:"Ask This"},
+  {id:15, ageRanges:["2-5","6-10"], title:"Catch kindness", say:"That was kind of you.", doThis:"Say it the moment you see it.", why:"Character gets reinforced.", category:"Say This"},
+  {id:16, ageRanges:["6-10","11-13","14-18"], title:"I’m proud of how you handled that", say:"I’m proud of how you handled that.", doThis:"Use after conflict or challenge.", why:"Process praise is powerful.", category:"Say This"},
+  {id:17, ageRanges:["11-13","14-18"], title:"Door open", say:"If you want to talk later, I’m around.", doThis:"Say once, don’t push.", why:"Pressure-free support works.", category:"Say This"},
+  {id:18, ageRanges:["2-5","6-10","11-13","14-18"], title:"Ordinary affirmation", say:"I like being with you.", doThis:"Say casually.", why:"Worth grows in ordinary moments.", category:"Say This"},
+  {id:19, ageRanges:["6-10","11-13","14-18"], title:"What did you learn?", say:"What did you learn from that?", doThis:"Use after mistakes.", why:"Turns setbacks into growth.", category:"Ask This"},
+  {id:20, ageRanges:["14-18"], title:"No need to solve life", say:"You don’t have to figure it all out today.", doThis:"Use when she is overwhelmed.", why:"Reduces pressure.", category:"Say This"},
+  {id:21, ageRanges:["2-5","6-10"], title:"High five", say:"High five for trying.", doThis:"Use after effort.", why:"Simple rituals stick.", category:"Do This"},
+  {id:22, ageRanges:["6-10","11-13"], title:"Back her up socially", say:"You don’t need to be like everyone else.", doThis:"Use when comparison shows up.", why:"Builds inner worth.", category:"Say This"},
+  {id:23, ageRanges:["11-13","14-18"], title:"Stay calm when she opens up", say:"Thanks for telling me.", doThis:"Keep your face neutral.", why:"Safety invites honesty.", category:"Say This"},
+  {id:24, ageRanges:["6-10","11-13","14-18"], title:"Notice responsibility", say:"I noticed you handled that well.", doThis:"Be specific.", why:"Capability grows through recognition.", category:"Say This"},
+  {id:25, ageRanges:["14-18"], title:"Respect independence", say:"I like how you’re thinking this through.", doThis:"Use during decisions.", why:"Confidence in judgment grows.", category:"Say This"},
+  {id:26, ageRanges:["2-5","6-10"], title:"Let her help", say:"Can you help me with this?", doThis:"Ask for small help.", why:"Contribution builds worth.", category:"Ask This"},
+  {id:27, ageRanges:["6-10","11-13","14-18"], title:"One thing I like about you", say:"One thing I like about you is your grit.", doThis:"Swap grit for honesty, humor, kindness.", why:"Identity praise lasts.", category:"Say This"},
+  {id:28, ageRanges:["11-13","14-18"], title:"After an argument", say:"We’re good.", doThis:"Say it first.", why:"Conflict doesn’t threaten connection.", category:"Say This"},
+  {id:29, ageRanges:["6-10","11-13","14-18"], title:"Daily check-in", say:"Anything on your mind today?", doThis:"Ask once.", why:"Keeps communication open.", category:"Ask This"},
+  {id:30, ageRanges:["14-18"], title:"Future confidence", say:"I think you’ll handle more than you realize.", doThis:"Use when she doubts herself.", why:"Borrowed belief matters.", category:"Say This"},
+];
+
+type AgeRange = "2-5" | "6-10" | "11-13" | "14-18";
+
+const AGE_OPTIONS: { value: AgeRange; label: string; subtitle: string }[] = [
+  { value: "2-5", label: "Ages 2–5", subtitle: "Little kid" },
+  { value: "6-10", label: "Ages 6–10", subtitle: "Kid" },
+  { value: "11-13", label: "Ages 11–13", subtitle: "Pre-teen" },
+  { value: "14-18", label: "Ages 14–18", subtitle: "Teen" },
+];
+
+function shuffleArray<T>(items: T[]) {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+export default function GirlDadPlaybookApp() {
+  const [selectedAge, setSelectedAge] = useState<AgeRange | null>(null);
+  const [playIndex, setPlayIndex] = useState(0);
+  const [savedPlays, setSavedPlays] = useState<number[]>([]);
+  const [showSaved, setShowSaved] = useState(false);
+
+  useEffect(() => {
+    const storedAge = localStorage.getItem("gdp_age") as AgeRange | null;
+    const storedSaved = localStorage.getItem("gdp_saved");
+
+    if (storedAge) setSelectedAge(storedAge);
+    if (storedSaved) setSavedPlays(JSON.parse(storedSaved));
+  }, []);
+
+  useEffect(() => {
+    if (selectedAge) localStorage.setItem("gdp_age", selectedAge);
+  }, [selectedAge]);
+
+  useEffect(() => {
+    localStorage.setItem("gdp_saved", JSON.stringify(savedPlays));
+  }, [savedPlays]);
+
+  const filteredPlays = useMemo(() => {
+    if (!selectedAge) return [];
+    const matches = PLAYS.filter((play) => play.ageRanges.includes(selectedAge));
+    return shuffleArray(matches);
+  }, [selectedAge]);
+
+  useEffect(() => {
+    setPlayIndex(0);
+  }, [selectedAge]);
+
+  const currentPlay = filteredPlays[playIndex] || null;
+
+  const nextPlay = () => {
+    if (filteredPlays.length === 0) return;
+    setPlayIndex((prev) => (prev + 1) % filteredPlays.length);
+  };
+
+  const toggleSave = (id: number) => {
+    setSavedPlays((prev) =>
+      prev.includes(id) ? prev.filter((playId) => playId !== id) : [...prev, id]
+    );
+  };
+
+  const savedPlayItems = PLAYS.filter((play) => savedPlays.includes(play.id));
+
+  return (
+    <div className="min-h-screen bg-stone-50 text-stone-900">
+      <div className="mx-auto max-w-md px-4 py-6">
+        <header className="mb-6">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-stone-500">
+            GirlDad Playbook
+          </p>
+          <h1 className="mt-2 text-3xl font-bold leading-tight">Small plays. Big confidence.</h1>
+          <p className="mt-2 text-sm text-stone-600">
+            Simple daily prompts to help fathers build daughters’ confidence.
+          </p>
+        </header>
+
+        {!selectedAge ? (
+          <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-stone-200">
+            <h2 className="text-xl font-semibold">Choose her age range</h2>
+            <p className="mt-1 text-sm text-stone-600">
+              We’ll tailor the plays to her stage of life. You can change this later.
+            </p>
+
+            <div className="mt-4 space-y-3">
+              {AGE_OPTIONS.map((option) => (
+                <button
+                  key={option.value}
+                  onClick={() => setSelectedAge(option.value)}
+                  className="w-full rounded-2xl border border-stone-200 bg-stone-50 px-4 py-4 text-left transition hover:bg-stone-100"
+                >
+                  <div className="text-base font-semibold">{option.label}</div>
+                  <div className="text-sm text-stone-600">{option.subtitle}</div>
+                </button>
+              ))}
+            </div>
+          </section>
+        ) : (
+          <>
+            <div className="mb-4 flex items-center justify-between rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-stone-200">
+              <div>
+                <div className="text-xs uppercase tracking-wide text-stone-500">Selected age</div>
+                <div className="font-semibold">{AGE_OPTIONS.find((a) => a.value === selectedAge)?.label}</div>
+              </div>
+              <button
+                onClick={() => setSelectedAge(null)}
+                className="rounded-xl bg-stone-100 px-3 py-2 text-sm font-medium hover:bg-stone-200"
+              >
+                Change
+              </button>
+            </div>
+
+            {currentPlay && (
+              <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-stone-200">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-stone-500">
+                      Today’s Play
+                    </p>
+                    <h2 className="mt-2 text-2xl font-bold">{currentPlay.title}</h2>
+                  </div>
+                  <button
+                    onClick={() => toggleSave(currentPlay.id)}
+                    className="rounded-xl bg-stone-100 px-3 py-2 text-sm font-medium hover:bg-stone-200"
+                  >
+                    {savedPlays.includes(currentPlay.id) ? "Saved ♥" : "Save"}
+                  </button>
+                </div>
+
+                <div className="mt-5 rounded-2xl bg-stone-50 p-4">
+                  <div className="text-xs font-semibold uppercase tracking-wide text-stone-500">Say this</div>
+                  <p className="mt-2 text-lg leading-7">“{currentPlay.say}”</p>
+                </div>
+
+                <div className="mt-4 rounded-2xl bg-stone-50 p-4">
+                  <div className="text-xs font-semibold uppercase tracking-wide text-stone-500">Do this</div>
+                  <p className="mt-2 text-base leading-7">{currentPlay.doThis}</p>
+                </div>
+
+                <div className="mt-4 rounded-2xl bg-stone-50 p-4">
+                  <div className="text-xs font-semibold uppercase tracking-wide text-stone-500">Why it matters</div>
+                  <p className="mt-2 text-base leading-7">{currentPlay.why}</p>
+                </div>
+
+                <div className="mt-5 flex gap-3">
+                  <button
+                    onClick={nextPlay}
+                    className="flex-1 rounded-2xl bg-stone-900 px-4 py-3 text-base font-semibold text-white hover:bg-stone-800"
+                  >
+                    Next Play
+                  </button>
+                  <button
+                    onClick={() => setShowSaved((prev) => !prev)}
+                    className="rounded-2xl bg-stone-100 px-4 py-3 text-base font-semibold hover:bg-stone-200"
+                  >
+                    {showSaved ? "Hide Saved" : "Saved Plays"}
+                  </button>
+                </div>
+              </section>
+            )}
+
+            {showSaved && (
+              <section className="mt-5 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-stone-200">
+                <h3 className="text-xl font-semibold">Saved Plays</h3>
+                {savedPlayItems.length === 0 ? (
+                  <p className="mt-2 text-sm text-stone-600">No saved plays yet.</p>
+                ) : (
+                  <div className="mt-4 space-y-4">
+                    {savedPlayItems.map((play) => (
+                      <div key={play.id} className="rounded-2xl bg-stone-50 p-4">
+                        <div className="text-lg font-semibold">{play.title}</div>
+                        <p className="mt-2 text-sm text-stone-700"><span className="font-semibold">Say:</span> {play.say}</p>
+                        <p className="mt-2 text-sm text-stone-700"><span className="font-semibold">Do:</span> {play.doThis}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

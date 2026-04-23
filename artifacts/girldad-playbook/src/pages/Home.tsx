@@ -87,7 +87,7 @@ function PlayMiniCard({ play, isCompleted, isLocked, onOpen, onUpgrade }: {
       <div className="font-display font-bold leading-snug mb-1" style={{ fontSize: 13.5, color: "#0f1e35" }}>
         {play.title}
       </div>
-      <div style={{ fontSize: 10.5, color: "#7a8599" }}>⏱ {play.duration}</div>
+      <div className="text-xs leading-snug mt-1" style={{ color: "#7a8599" }}>{play.say}</div>
       {isCompleted && !isLocked && (
         <div className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full flex items-center justify-center text-white" style={{ background: "#8bab8e", fontSize: 9 }}>✓</div>
       )}
@@ -109,26 +109,28 @@ function TodayCard({ play, isCompleted, onOpen, onComplete }: {
       onClick={onOpen}
       className="mx-3.5 my-4 rounded-2xl overflow-hidden cursor-pointer transition-transform hover:-translate-y-0.5"
       style={{ background: "#0f1e35", boxShadow: "0 16px 48px rgba(15,30,53,.18)" }}>
-      <div className="relative px-5 pt-6 pb-4 overflow-hidden">
+      <div className="relative px-5 pt-6 pb-5 overflow-hidden">
         <div className="absolute -top-12 -right-12 w-44 h-44 rounded-full pointer-events-none"
           style={{ background: "radial-gradient(circle, rgba(232,160,32,.1) 0%, transparent 70%)" }} />
         <div className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#e8a020", letterSpacing: "2.5px" }}>TODAY'S PLAY</div>
         <div style={{ fontSize: 38, display: "block", marginBottom: 10 }}>{play.emoji}</div>
         <div className="font-display font-black text-white leading-tight mb-2" style={{ fontSize: 24 }}>{play.title}</div>
-        <div className="flex gap-2 mb-3">
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: `${catHex(play.cat)}22`, color: catHex(play.cat) }}>
-            {catLabel(play.cat)}
-          </span>
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: "rgba(232,160,32,.15)", color: "#f5c048" }}>
-            ⏱ {play.duration}
-          </span>
+        <span className="text-xs font-semibold px-2.5 py-1 rounded-full inline-block mb-4" style={{ background: `${catHex(play.cat)}33`, color: catHex(play.cat) }}>
+          {catLabel(play.cat)}
+        </span>
+        <div className="rounded-xl px-4 py-3 mb-2" style={{ background: "rgba(255,255,255,.07)" }}>
+          <div className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "#e8a020", letterSpacing: "1.5px" }}>SAY THIS</div>
+          <p className="font-serif leading-relaxed text-sm text-white">"{play.say}"</p>
         </div>
-        <p className="font-serif leading-relaxed text-sm" style={{ color: "rgba(255,255,255,.75)" }}>{play.prompt}</p>
+        <div className="rounded-xl px-4 py-3" style={{ background: "rgba(255,255,255,.05)" }}>
+          <div className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "#e8a020", letterSpacing: "1.5px" }}>DO THIS</div>
+          <p className="font-serif text-sm leading-relaxed" style={{ color: "rgba(255,255,255,.7)" }}>{play.doThis}</p>
+        </div>
       </div>
       <div className="flex items-center justify-between gap-3 px-5 py-3.5" style={{ background: "rgba(255,255,255,.04)", borderTop: "1px solid rgba(255,255,255,.07)" }}>
         <div className="flex-1 min-w-0">
-          <div className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "#e8a020", letterSpacing: "1.5px" }}>DAD'S TIP</div>
-          <p className="font-serif italic text-xs leading-snug" style={{ color: "rgba(255,255,255,.5)" }}>{play.tip}</p>
+          <div className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "#e8a020", letterSpacing: "1.5px" }}>WHY IT WORKS</div>
+          <p className="font-serif italic text-xs leading-snug" style={{ color: "rgba(255,255,255,.5)" }}>{play.why}</p>
         </div>
         <button data-testid="today-complete-btn"
           onClick={e => { e.stopPropagation(); onComplete(); }}
@@ -164,15 +166,22 @@ function PlayDetailModal({ play, isSaved, isCompleted, onClose, onSave, onComple
           <h2 className="font-display font-black text-white leading-tight" style={{ fontSize: 26 }}>{play.title}</h2>
           <div className="flex gap-2 mt-2">
             <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: `${hex}22`, color: hex }}>{catLabel(play.cat)}</span>
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: "rgba(232,160,32,.15)", color: "#f5c048" }}>⏱ {play.duration}</span>
           </div>
         </div>
         <div className="px-5 py-6">
-          <div className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#7a8599", letterSpacing: "2px" }}>THE PLAY</div>
-          <div className="rounded-2xl p-4 mb-4 font-serif leading-relaxed" style={{ background: "#0f1e35", color: "rgba(255,255,255,.88)", fontSize: 15 }}>{play.prompt}</div>
-          <div className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#7a8599", letterSpacing: "2px" }}>DAD'S TIP</div>
+          <div className="rounded-2xl p-4 mb-3 font-serif" style={{ background: "#0f1e35" }}>
+            <div className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#e8a020", letterSpacing: "1.5px" }}>SAY THIS</div>
+            <p className="text-white leading-relaxed" style={{ fontSize: 15 }}>"{play.say}"</p>
+          </div>
+          <div className="rounded-2xl p-4 mb-3" style={{ background: "#f0e6d3" }}>
+            <div className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#7a8599", letterSpacing: "1.5px" }}>DO THIS</div>
+            <p className="font-serif leading-relaxed" style={{ color: "#1a2f4a", fontSize: 14 }}>{play.doThis}</p>
+          </div>
           <div className="rounded-xl p-4 mb-6 font-serif italic leading-relaxed"
-            style={{ background: "#f0e6d3", color: "#1a2f4a", borderLeft: "3px solid #e8a020", fontSize: 13.5 }}>{play.tip}</div>
+            style={{ background: "#f0e6d3", color: "#1a2f4a", borderLeft: "3px solid #e8a020", fontSize: 13.5 }}>
+            <div className="text-xs font-bold uppercase tracking-widest mb-2 not-italic" style={{ color: "#7a8599", letterSpacing: "1.5px" }}>WHY IT WORKS</div>
+            {play.why}
+          </div>
           <div className="flex gap-2.5">
             <button data-testid="detail-save-btn" onClick={onSave}
               className="flex-1 border-2 rounded-2xl py-3.5 text-sm font-semibold cursor-pointer transition-all"
@@ -196,7 +205,7 @@ function PaywallModal({ onClose, onSubscribe }: { onClose: () => void; onSubscri
   const [plan, setPlan] = useState<"annual" | "monthly">("annual");
   const features: [string, string, string][] = [
     ["⚡", "Unlimited daily plays", "No cap — run any play, any time"],
-    ["🗂️", "All 5 categories", "Confidence, Resilience, Emotions, School & Adventure"],
+    ["🗂️", "All 30 plays", "Say This, Ask This & Do This — every age group"],
     ["👧", "Multiple kids", "Separate profiles, streaks & saves per child"],
     ["🔔", "Smart reminders", "Custom time per kid and day of week"],
     ["📅", "Play history & streaks", "See your connection-building grow over time"],
