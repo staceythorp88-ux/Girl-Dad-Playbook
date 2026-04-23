@@ -31,6 +31,39 @@ export const ALL_PLAYS = [
   { id:"p30", ageRanges:["14-18"],                        cat:"Say This", emoji:"💬", title:"Future confidence",           say:"I think you'll handle more than you realize.",        doThis:"Use when she doubts herself.",                why:"Borrowed belief matters." },
 ];
 
+export const DAILY_PLAYS = [
+  { id:"d1",  ageRanges:["2-5","6-10","11-13","14-18"], cat:"Ask This", emoji:"🎯", title:"Morning check-in",         say:"What are you looking forward to today?",              doThis:"Ask in under 10 seconds.",                      why:"Starts connection early." },
+  { id:"d2",  ageRanges:["2-5","6-10","11-13","14-18"], cat:"Say This", emoji:"💬", title:"Effort notice",             say:"I noticed you worked hard at that.",                  doThis:"Say it when you notice effort.",                 why:"Builds confidence." },
+  { id:"d3",  ageRanges:["6-10","11-13","14-18"],        cat:"Ask This", emoji:"🎯", title:"Car question",              say:"What was the best part of today?",                    doThis:"Use in the truck/car.",                          why:"Easy daily connection." },
+  { id:"d4",  ageRanges:["2-5","6-10","11-13","14-18"], cat:"Say This", emoji:"💬", title:"Mini affirmation",          say:"I like being your dad.",                              doThis:"Say casually.",                                  why:"Communicates love." },
+  { id:"d5",  ageRanges:["6-10","11-13","14-18"],        cat:"Ask This", emoji:"🎯", title:"Invite her opinion",        say:"What do you think?",                                  doThis:"Ask before giving advice.",                      why:"Builds confidence." },
+  { id:"d6",  ageRanges:["11-13","14-18"],               cat:"Do This",  emoji:"🤝", title:"Snack drop",                say:"Thought you might want this.",                        doThis:"Bring tea/snack.",                               why:"Quiet support counts." },
+  { id:"d7",  ageRanges:["2-5","6-10","11-13"],          cat:"Say This", emoji:"💬", title:"Catch kindness",            say:"That was kind of you.",                               doThis:"Say it in the moment.",                          why:"Reinforces character." },
+  { id:"d8",  ageRanges:["6-10","11-13","14-18"],        cat:"Do This",  emoji:"🤝", title:"Walk-and-talk",             say:"Come walk with me a minute.",                         doThis:"One lap outside.",                               why:"Talking side by side is easier." },
+  { id:"d9",  ageRanges:["6-10","11-13","14-18"],        cat:"Say This", emoji:"💬", title:"Borrowed belief",           say:"I think you can handle this.",                        doThis:"Use before a challenge.",                        why:"Confidence transfer." },
+  { id:"d10", ageRanges:["2-5","6-10","11-13","14-18"], cat:"Ask This", emoji:"🎯", title:"Teach me",                  say:"Show me how you do that.",                            doThis:"Let her teach you something.",                   why:"Makes her feel capable." },
+  { id:"d11", ageRanges:["6-10","11-13","14-18"],        cat:"Say This", emoji:"💬", title:"One thing I admire",        say:"I admire your persistence.",                          doThis:"Swap persistence for honesty, humor, grit.",     why:"Identity praise sticks." },
+  { id:"d12", ageRanges:["11-13","14-18"],               cat:"Ask This", emoji:"🎯", title:"Low-pressure check-in",    say:"Anything on your mind lately?",                       doThis:"Ask once, don't push.",                          why:"Opens conversation." },
+  { id:"d13", ageRanges:["2-5","6-10"],                  cat:"Do This",  emoji:"🤝", title:"High five",                 say:"High five for trying.",                               doThis:"Use after effort.",                              why:"Simple encouragement works." },
+  { id:"d14", ageRanges:["6-10","11-13","14-18"],        cat:"Say This", emoji:"💬", title:"After frustration",         say:"Yeah, I'd feel frustrated too.",                      doThis:"Validate first.",                                why:"Builds trust." },
+  { id:"d15", ageRanges:["6-10","11-13","14-18"],        cat:"Do This",  emoji:"🤝", title:"Share a story",             say:"Want to hear something dumb I did at your age?",      doThis:"Tell a 30-second story.",                        why:"Humility creates connection." },
+  { id:"d16", ageRanges:["2-5","6-10","11-13","14-18"], cat:"Say This", emoji:"💬", title:"You matter to me",          say:"You matter to me.",                                   doThis:"Say plainly.",                                   why:"Direct love matters." },
+  { id:"d17", ageRanges:["2-5","6-10","11-13"],          cat:"Do This",  emoji:"🤝", title:"Ask her pick",              say:"You pick today.",                                     doThis:"Let her choose music/snack/route.",               why:"Small autonomy builds confidence." },
+  { id:"d18", ageRanges:["11-13","14-18"],               cat:"Say This", emoji:"💬", title:"Good judgment",             say:"That was a good call.",                               doThis:"Use after a smart choice.",                      why:"Builds self-trust." },
+  { id:"d19", ageRanges:["2-5","6-10","11-13","14-18"], cat:"Do This",  emoji:"🤝", title:"Two-minute sit",            say:"I'll sit with you a minute.",                         doThis:"Be present without agenda.",                     why:"Connection through presence." },
+  { id:"d20", ageRanges:["6-10","11-13","14-18"],        cat:"Ask This", emoji:"🎯", title:"What made you laugh?",      say:"What made you laugh today?",                          doThis:"Use at supper.",                                 why:"Easy conversation starter." },
+  { id:"d21", ageRanges:["6-10","11-13","14-18"],        cat:"Say This", emoji:"💬", title:"Notice responsibility",     say:"I noticed you handled that well.",                    doThis:"Be specific.",                                   why:"Reinforces capability." },
+  { id:"d22", ageRanges:["11-13","14-18"],               cat:"Say This", emoji:"💬", title:"Door open",                 say:"If you want to talk later, I'm around.",              doThis:"Leave it there.",                                why:"Pressure-free support." },
+  { id:"d23", ageRanges:["2-5","6-10","11-13"],          cat:"Ask This", emoji:"🎯", title:"Help request",              say:"Can you help me with this?",                          doThis:"Ask for something small.",                       why:"Contribution builds worth." },
+  { id:"d24", ageRanges:["6-10","11-13","14-18"],        cat:"Say This", emoji:"💬", title:"Proud moment",              say:"I'm proud of how you handled that.",                  doThis:"Use after challenge.",                           why:"Builds resilience." },
+  { id:"d25", ageRanges:["11-13","14-18"],               cat:"Say This", emoji:"💬", title:"Future vote",               say:"I think you're going to do well in life.",            doThis:"Say when she doubts herself.",                   why:"Borrowed belief matters." },
+  { id:"d26", ageRanges:["2-5","6-10","11-13","14-18"], cat:"Say This", emoji:"💬", title:"Ordinary greeting",         say:"Good to see you, kiddo.",                             doThis:"Use when greeting her.",                         why:"Warmth without awkwardness." },
+  { id:"d27", ageRanges:["11-13","14-18"],               cat:"Ask This", emoji:"🎯", title:"What would you do?",        say:"What would you do if you were me?",                   doThis:"Ask her advice.",                                why:"Shows respect." },
+  { id:"d28", ageRanges:["11-13","14-18"],               cat:"Say This", emoji:"💬", title:"After disagreement",        say:"We're good.",                                         doThis:"Say it first.",                                  why:"Protects connection." },
+  { id:"d29", ageRanges:["2-5","6-10","11-13","14-18"], cat:"Ask This", emoji:"🎯", title:"End-of-day check",          say:"Anything good happen today I missed?",                doThis:"Ask before bed.",                                why:"Creates daily ritual." },
+  { id:"d30", ageRanges:["2-5","6-10","11-13","14-18"], cat:"Say This", emoji:"💬", title:"Simple love",               say:"Love you, kid.",                                      doThis:"Say it leaving or at bedtime.",                  why:"Say the obvious out loud." },
+];
+
 export const CATEGORIES = {
   "Say This": { hex: "#e8a020", label: "Say This" },
   "Ask This": { hex: "#5b8dd9", label: "Ask This" },
@@ -53,7 +86,9 @@ export function ageMatch(play: typeof ALL_PLAYS[0], rangeId: string) {
 export function getDailyPlay(ageFilter = "all") {
   const d = new Date();
   const seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
-  const pool = ageFilter === "all" ? ALL_PLAYS : ALL_PLAYS.filter(p => ageMatch(p, ageFilter));
-  const plays = pool.length > 0 ? pool : ALL_PLAYS;
+  const pool = ageFilter === "all"
+    ? DAILY_PLAYS
+    : DAILY_PLAYS.filter(p => p.ageRanges.includes(ageFilter));
+  const plays = pool.length > 0 ? pool : DAILY_PLAYS;
   return plays[seed % plays.length];
 }
